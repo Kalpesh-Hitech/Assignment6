@@ -1,7 +1,21 @@
-from re import S
 
 from pydantic import BaseModel, EmailStr
 
+class UserCreate(BaseModel):
+    email: EmailStr
+    password: str
+
+class Token(BaseModel):
+    access_token:str
+    token_type:str
+
+class UserProfile(BaseModel):
+    id:int
+    email:EmailStr
+
+class UserOtp(BaseModel):
+    email:EmailStr
+    otp:str
 
 class UserLogin(BaseModel):
     email:EmailStr
@@ -9,23 +23,17 @@ class UserLogin(BaseModel):
 
 class DeActive(BaseModel):
     email:EmailStr
-    token:str
 
 class ChangePassword(BaseModel):
-    email:EmailStr
     old_password:str
     new_password:str
-    token:str
 
 class ChangeEmail(BaseModel):
     email:EmailStr
-    password:str
     otp:str
 
 class ForgetPassword(BaseModel):
     email:EmailStr
 
 class ResetPassword(BaseModel):
-    email:EmailStr
     new_password:str
-    
